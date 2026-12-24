@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Career Intake Form</title>
+<style>
+  body { font-family: system-ui, -apple-system, sans-serif; max-width: 600px; margin: 0 auto; padding: 16px; background: #f5f5f5; color: #222; }
+  h1 { font-size: 1.5rem; margin-bottom: 8px; }
+  p.intro { color: #555; margin-bottom: 24px; }
+  label { display: block; font-weight: 600; margin: 16px 0 6px; }
+  input[type=text], input[type=email], textarea, select { width: 100%; padding: 12px; border: 1px solid #ccc; border-radius: 8px; font-size: 16px; box-sizing: border-box; }
+  textarea { min-height: 100px; resize: vertical; }
+  button { background: #0066cc; color: white; border: none; padding: 14px 20px; border-radius: 8px; font-size: 16px; width: 100%; margin-top: 24px; cursor: pointer; }
+  button:hover { background: #0052a3; }
+  .result { margin-top: 24px; padding: 16px; background: #fff; border-radius: 8px; white-space: pre-wrap; display: none; }
+  .note { font-size: 0.9rem; color: #666; margin-top: 8px; }
+</style>
+</head>
+<body>
+<h1>Career Intake Questionnaire</h1>
+<p class="intro">Answer in any order. Skip what does not apply. Submit generates a summary you can copy.</p>
+<form id="intake">
+  <label>1. Current and recent roles (titles, employers, dates, duties, measurable outcomes, gaps)</label>
+  <textarea name="q1"></textarea>
+
+  <label>2. Hard skills and tools (rank by proficiency/recency)</label>
+  <textarea name="q2"></textarea>
+
+  <label>3. Soft or transferable capabilities (with results)</label>
+  <textarea name="q3"></textarea>
+
+  <label>4. Target roles and industries (and any ruled out)</label>
+  <textarea name="q4"></textarea>
+
+  <label>5. Compensation and constraints (min base, location/remote, commute, benefits, timeline)</label>
+  <textarea name="q5"></textarea>
+
+  <label>6. Lifestyle and circumstances (family, health, schedule, relocation, visa, commitments)</label>
+  <textarea name="q6"></textarea>
+
+  <label>7. Financial runway and pressure (months covered, debt, other income)</label>
+  <textarea name="q7"></textarea>
+
+  <label>8. Education and credentials</label>
+  <textarea name="q8"></textarea>
+
+  <label>9. LinkedIn and online presence</label>
+  <textarea name="q9"></textarea>
+
+  <label>10. Application history (volume, rates, feedback)</label>
+  <textarea name="q10"></textarea>
+
+  <label>11. Network and references</label>
+  <textarea name="q11"></textarea>
+
+  <label>12. Side projects, writing, or public work</label>
+  <textarea name="q12"></textarea>
+
+  <label>13. Untapped or under-marketed experience</label>
+  <textarea name="q13"></textarea>
+
+  <label>14. Non-negotiable personal constraints or preferences</label>
+  <textarea name="q14"></textarea>
+
+  <label>15. Long-term direction (5-year outcome and path)</label>
+  <textarea name="q15"></textarea>
+
+  <label>Additional notes or résumé summary</label>
+  <textarea name="extra"></textarea>
+
+  <button type="submit">Generate Summary</button>
+</form>
+<div id="result" class="result"></div>
+<p class="note">Copy the summary and paste it back into the chat for analysis.</p>
+<script>
+document.getElementById('intake').addEventListener('submit', function(e) {
+  e.preventDefault();
+  const data = new FormData(this);
+  let text = 'CAREER INTAKE SUMMARY\n\n';
+  for (let [key, value] of data.entries()) {
+    if (value.trim()) {
+      const label = this.querySelector('[name="' + key + '"]').previousElementSibling.textContent;
+      text += label + '\n' + value.trim() + '\n\n';
+    }
+  }
+  const res = document.getElementById('result');
+  res.textContent = text;
+  res.style.display = 'block';
+  res.scrollIntoView({ behavior: 'smooth' });
+});
+</script>
+</body>
+</html>
